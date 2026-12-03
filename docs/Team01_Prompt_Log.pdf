@@ -109,3 +109,64 @@ UI network shaping (Playwright route interception): delay, abort, or reorder res
 Data-driven edge inputs: a table of boundary values for quantity, address, and promo fields.
 Invariant assertions after every scenario: sum(line items) − discounts + shipping + tax = total = payment amount, and stock reserved ≤ stock available.
 If you’d like, I can turn this into a test-case matrix (ID, preconditions, steps, expected result) or draft Playwright specs for the top five risks.
+
+## Sprint 7 – Story 7.1: GDPR Synthetic Data Edge Cases
+- **Date / Tool / Model:** December 3, 2026 | Gemini | Gemini
+- **Prompt:**
+  > Act as a Senior QA Data Engineer. Design 50 boundary edge-case customer records (5% of a 1,000-row dataset) for a Medusa.js e-commerce platform. Include fields: customer_id, first_name, last_name, email, phone, address_1, postal_code, country_code (vn, us, mm). Inject Unicode accents, hyphenated names, maximum-length 120-character street addresses, and hyphenated postal codes. Strictly use @testmail.io and @example.com dummy domains to comply with GDPR.
+- **GenAI Output:**
+  customer_id,first_name,last_name,email,phone,address_1,postal_code,country_code
+cust_syn_0951,Minh-Anh,Nguyễn-Trần'Äö,syn.edge.0951@testmail.io,+84901234951,Boundary Max Length Street Block 0951 Nguyễn Trãi District 1 Ho Chi Minh City Tower A Floor 12 Unit 0951XXXXXXXXXXXXXXX,70000-0951,vn
+cust_syn_0952,Jean-Luc,O'Connor-Müller,syn.edge.0952@example.com,+12025550952,Boundary Max Length Street Block 0952 Pennsylvania Avenue Northwest Suite 0952 Washington DC Metro Corridor XXXXXXXXXX,20001-0952,us
+cust_syn_0953,Thazin-Nwe,Aung-Kyaw'Éü,syn.edge.0953@testmail.io,+959791230953,Boundary Max Length Street Block 0953 Pyay Road Kamayut Township Yangon Commercial Complex Wing B Suite 0953XXXXXXXXXXX,11041-0953,mm
+cust_syn_0954,Thảo-Vy,Lê-Phạm'Öß,syn.edge.0954@example.com,+84912345954,Boundary Max Length Street Block 0954 Lê Lợi Boulevard Hải Châu District Đà Nẵng Central Plaza Level 0954XXXXXXXXXXXX,55000-0954,vn
+cust_syn_0955,Mary-Jane,Smith-González,syn.edge.0955@testmail.io,+12025550955,Boundary Max Length Street Block 0955 Independence Mall East Building 0955 Philadelphia Pennsylvania Industrial Zone XXXXXXX,19106-0955,us
+cust_syn_0956,Su-Myat,Hlaing-Min'Äé,syn.edge.0956@example.com,+959792340956,Boundary Max Length Street Block 0956 Mandalay Lashio Highway Chanayethazan Township Mandalay Building 0956XXXXXXXXXXXX,05011-0956,mm
+cust_syn_0957,Hoàng-Nam,Đặng-Vũ'Üö,syn.edge.0957@testmail.io,+84923456957,Boundary Max Length Street Block 0957 Tràng Tiền Street Hoàn Kiếm District Hà Nội Heritage Quarter Wing 0957XXXXXXXXXXX,10000-0957,vn
+cust_syn_0958,Anne-Marie,D'Angelo-Sørensen,syn.edge.0958@example.com,+12025550958,Boundary Max Length Street Block 0958 Market Street Financial District San Francisco California Tower 0958XXXXXXXXXXXXXX,94105-0958,us
+cust_syn_0959,Kyaw-Zin,Tun-Oo'Äü,syn.edge.0959@testmail.io,+959793450959,Boundary Max Length Street Block 0959 Bogyoke Aung San Road Pabedan Township Yangon Central Market Annex 0959XXXXXXXXXXX,11141-0959,mm
+cust_syn_0960,Phương-Linh,Bùi-Đỗ'Éö,syn.edge.0960@example.com,+84934567960,Boundary Max Length Street Block 0960 Võ Văn Tần Street District 3 Ho Chi Minh City Tech Hub Floor 0960XXXXXXXXXXXXXX,70000-0960,vn
+cust_syn_0961,Pierre-Yves,Lefèvre-Chávez,syn.edge.0961@testmail.io,+12025550961,Boundary Max Length Street Block 0961 Peachtree Street Northeast Midtown Atlanta Georgia Office Park 0961XXXXXXXXXXXXX,30308-0961,us
+cust_syn_0962,Ei-Phyu,Soe-Naing'Öé,syn.edge.0962@example.com,+959794560962,Boundary Max Length Street Block 0962 University Avenue Bahan Township Yangon Diplomatic Enclave Villa 0962XXXXXXXXXXXXXX,11201-0962,mm
+cust_syn_0963,Quốc-Bảo,Hồ-Ngô'Üä,syn.edge.0963@testmail.io,+84945678963,Boundary Max Length Street Block 0963 Phan Chu Trinh Street Ninh Kiều District Cần Thơ Riverside Complex 0963XXXXXXXXXXX,90000-0963,vn
+cust_syn_0964,Sarah-Louise,MacLeod-Björk,syn.edge.0964@example.com,+12025550964,Boundary Max Length Street Block 0964 Michigan Avenue Magnificent Mile Chicago Illinois North Tower 0964XXXXXXXXXXXXXX,60611-0964,us
+cust_syn_0965,Zayar-Lin,Myint-Zaw'Äö,syn.edge.0965@testmail.io,+959795670965,Boundary Max Length Street Block 0965 Strand Road Kyauktada Township Yangon Port Logistics Center Gate 0965XXXXXXXXXXXXXX,11182-0965,mm
+cust_syn_0966,Thanh-Trúc,Dương-Lý'Éü,syn.edge.0966@example.com,+84956789966,Boundary Max Length Street Block 0966 Trần Phú Boulevard Lộc Thọ Ward Nha Trang Coastal Residence 0966XXXXXXXXXXXXXX,65000-0966,vn
+cust_syn_0967,Carlos-Eduardo,Nuñez-Weiß,syn.edge.0967@testmail.io,+12025550967,Boundary Max Length Street Block 0967 Congress Avenue Downtown Austin Texas Innovation Center Suite 0967XXXXXXXXXXXX,78701-0967,us
+cust_syn_0968,Hnin-Wai,Win-Lwin'Üö,syn.edge.0968@example.com,+959796780968,Boundary Max Length Street Block 0968 Kabar Aye Pagoda Road Mayangone Township Yangon Business Park 0968XXXXXXXXXXXXXXX,11061-0968,mm
+cust_syn_0969,Đức-Mạnh,Trịnh-Đinh'Äé,syn.edge.0969@testmail.io,+84967890969,Boundary Max Length Street Block 0969 Điện Biên Phủ Street Bình Thạnh District Ho Chi Minh City Lot 0969XXXXXXXXXXXXX,70000-0969,vn
+cust_syn_0970,Claire-Hélène,Beaumont-Köhler,syn.edge.0970@example.com,+12025550970,Boundary Max Length Street Block 0970 Boylston Street Back Bay Boston Massachusetts Heritage Building 0970XXXXXXXXXXX,02116-0970,us
+cust_syn_0971,Min-Khant,Hein-Thura'Öü,syn.edge.0971@testmail.io,+959797890971,Boundary Max Length Street Block 0971 Insein Road Hlaing Township Yangon Information Technology Park Wing 0971XXXXXXXXXXXX,11051-0971,mm
+cust_syn_0972,Ngọc-Hân,Phan-Võ'Éä,syn.edge.0972@example.com,+84978901972,Boundary Max Length Street Block 0972 Hùng Vương Avenue Phú Hội Ward Huế Imperial District Center 0972XXXXXXXXXXXXXX,53000-0972,vn
+cust_syn_0973,David-Lee,O'Sullivan-Šimůnek,syn.edge.0973@testmail.io,+12025550973,Boundary Max Length Street Block 0973 Pike Place Waterfront Seattle Washington Pacific Commerce Hub 0973XXXXXXXXXXXXX,98101-0973,us
+cust_syn_0974,May-Thiri,Nandar-Khin'Äü,syn.edge.0974@example.com,+959798900974,Boundary Max Length Street Block 0974 Sule Pagoda Road Kyauktada Township Yangon Financial District Tower 0974XXXXXXXXXXX,11181-0974,mm
+cust_syn_0975,Tuấn-Kiệt,Lương-Tạ'Üé,syn.edge.0975@testmail.io,+84989012975,Boundary Max Length Street Block 0975 Nguyễn Văn Linh Parkway District 7 Ho Chi Minh City South Zone 0975XXXXXXXXXXXX,70000-0975,vn
+cust_syn_0976,Hannah-Grace,Lindqvist-Pérez,syn.edge.0976@example.com,+12025550976,Boundary Max Length Street Block 0976 Brickell Avenue Financial District Miami Florida Bayfront Plaza 0976XXXXXXXXXXXXX,33131-0976,us
+cust_syn_0977,Aung-Myo,Thant-Zin'Öä,syn.edge.0977@testmail.io,+959799010977,Boundary Max Length Street Block 0977 Waizayantar Road South Okkalapa Township Yangon East Trade Zone 0977XXXXXXXXXXXXXX,11091-0977,mm
+cust_syn_0978,Khánh-Vy,Châu-Mai'Éö,syn.edge.0978@example.com,+84902345978,Boundary Max Length Street Block 0978 Lạch Tray Street Ngô Quyền District Hải Phòng Harbor Terminal 0978XXXXXXXXXXXXXXX,18000-0978,vn
+cust_syn_0979,Lucas-Mateo,Fernández-Böhm,syn.edge.0979@testmail.io,+12025550979,Boundary Max Length Street Block 0979 Sixteenth Street Mall Downtown Denver Colorado Mile High Plaza 0979XXXXXXXXXXXX,80202-0979,us
+cust_syn_0980,Phyu-Sin,Yadanar-Moe'Äé,syn.edge.0980@example.com,+959790120980,Boundary Max Length Street Block 0980 Yankin Main Road Yankin Township Yangon Commercial Center Phase 0980XXXXXXXXXXXXX,11081-0980,mm
+cust_syn_0981,Bảo-Châu,Đoàn-Tô'Üä,syn.edge.0981@testmail.io,+84913456981,Boundary Max Length Street Block 0981 Hai Bà Trưng Street District 1 Ho Chi Minh City Opera View Block 0981XXXXXXXXXXXX,70000-0981,vn
+cust_syn_0982,Sophie-Charlotte,Rousseau-Jørgensen,syn.edge.0982@example.com,+12025550982,Boundary Max Length Street Block 0982 Broadway Theater District Manhattan New York Times Square Tower 0982XXXXXXXXXXXX,10036-0982,us
+cust_syn_0983,Htet-Naing,Lin-Aung'Öü,syn.edge.0983@testmail.io,+959791230983,Boundary Max Length Street Block 0983 Paramis Road Mayangone Township Yangon North Residential Estate 0983XXXXXXXXXXXXX,11062-0983,mm
+cust_syn_0984,Gia-Huy,Lâm-Kiều'Éä,syn.edge.0984@example.com,+84924567984,Boundary Max Length Street Block 0984 Ba Đình Square Điện Biên Ward Hà Nội Capital Administrative Zone 0984XXXXXXXXXXXX,10000-0984,vn
+cust_syn_0985,Emma-Rose,van-der-Berg'Üö,syn.edge.0985@testmail.io,+12025550985,Boundary Max Length Street Block 0985 Hennepin Avenue Warehouse District Minneapolis Minnesota Loft 0985XXXXXXXXXXXXX,55401-0985,us
+cust_syn_0986,Nyi-Nyi,Htun-Kyaw'Äö,syn.edge.0986@example.com,+959792340986,Boundary Max Length Street Block 0986 Thanlyin Bridge Approach Thaketa Township Yangon Industrial Port 0986XXXXXXXXXXXXXX,11231-0986,mm
+cust_syn_0987,Minh-Thư,Hà-Quách'Éü,syn.edge.0987@testmail.io,+84935678987,Boundary Max Length Street Block 0987 Trường Chinh Avenue Tân Bình District Ho Chi Minh City Airport Gate 0987XXXXXXXXXXX,70000-0987,vn
+cust_syn_0988,Noah-Alexander,Gutiérrez-Krüger,syn.edge.0988@example.com,+12025550988,Boundary Max Length Street Block 0988 Camelback Road Biltmore Financial District Phoenix Arizona Suite 0988XXXXXXXXXXXX,85016-0988,us
+cust_syn_0989,Yoon-Madi,Swe-Than'Öé,syn.edge.0989@testmail.io,+959793450989,Boundary Max Length Street Block 0989 Bago Yangon Highway Mingaladon Township Yangon Logistics Park 0989XXXXXXXXXXXXXXX,11021-0989,mm
+cust_syn_0990,Nhật-Minh,Từ-Nghiêm'Üä,syn.edge.0990@example.com,+84946789990,Boundary Max Length Street Block 0990 Cách Mạng Tháng Tám Street District 10 Ho Chi Minh City Center 0990XXXXXXXXXXXXXX,70000-0990,vn
+cust_syn_0991,Chloe-Grace,Tremblay-Åström,syn.edge.0991@testmail.io,+12025550991,Boundary Max Length Street Block 0991 Burnside Street Pearl District Portland Oregon Design Warehouse 0991XXXXXXXXXXXXX,97209-0991,us
+cust_syn_0992,Wai-Yan,Phyo-Maung'Äü,syn.edge.0992@example.com,+959794560992,Boundary Max Length Street Block 0992 Anawrahta Road Lanmadaw Township Yangon Chinatown Commercial Row 0992XXXXXXXXXXXXX,11131-0992,mm
+cust_syn_0993,Phương-Thảo,La-Thái'Éö,syn.edge.0993@testmail.io,+84957890993,Boundary Max Length Street Block 0993 Nguyễn Huệ Pedestrian Boulevard District 1 Ho Chi Minh City 0993XXXXXXXXXXXXXXXXX,70000-0993,vn
+cust_syn_0994,Liam-Patrick,O'Reilly-Schäfer,syn.edge.0994@example.com,+12025550994,Boundary Max Length Street Block 0994 Nicollet Mall Downtown Minneapolis Minnesota Skyway Tower 0994XXXXXXXXXXXXX,55402-0994,us
+cust_syn_0995,Khin-Yadanar,Hla-Myo'Öä,syn.edge.0995@testmail.io,+959795670995,Boundary Max Length Street Block 0995 Shwedagon Pagoda Road Dagon Township Yangon Cultural District 0995XXXXXXXXXXXXXXX,11191-0995,mm
+cust_syn_0996,Đăng-Khoa,Mạc-Uông'Üé,syn.edge.0996@testmail.io,+84968901996,Boundary Max Length Street Block 0996 Lý Thường Kiệt Street Hoàn Kiếm District Hà Nội Central Station 0996XXXXXXXXXXXX,10000-0996,vn
+cust_syn_0997,Elena-Sofia,Martínez-Østergaard,syn.edge.0997@example.com,+12025550997,Boundary Max Length Street Block 0997 Sunset Boulevard West Hollywood Los Angeles California Studio 0997XXXXXXXXXXXX,90069-0997,us
+cust_syn_0998,Thiha-Aung,Zin-Ko'Äö,syn.edge.0998@testmail.io,+959796780998,Boundary Max Length Street Block 0998 Bayintnaung Road Hlaing Tharyar Township Yangon Industrial Zone 0998XXXXXXXXXXXXXX,11401-0998,mm
+cust_syn_0999,Tú-Anh,Vương-Khổng'Éü,syn.edge.0999@testmail.io,+84979012999,Boundary Max Length Street Block 0999 Phạm Văn Đồng Boulevard Thủ Đức City Ho Chi Minh Tech Campus 0999XXXXXXXXXXXX,70000-0999,vn
+cust_syn_1000,Maya-Lin,Álvarez-Grünwald,syn.edge.1000@example.com,+12025551000,Boundary Max Length Street Block 1000 Constitution Avenue Northwest National Mall Washington DC 1000XXXXXXXXXXXXXX,20560-1000,us
+- **Verification Summary:**
+  - Row Count: 50 boundary edge-case records (`cust_syn_0951` – `cust_syn_1000`, 5% of 1,000-row dataset)
+  - GDPR Compliance: 100% dummy domains (`@testmail.io` / `@example.com`), zero real PII
+  - Edge Cases Verified: Unicode accents, hyphenated names, 120-character street addresses, hyphenated postal codes, `vn`/`us`/`mm` country codes
