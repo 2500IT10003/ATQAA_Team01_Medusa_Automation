@@ -21,6 +21,7 @@
   "homepage": "https://github.com/2500IT10003/ATQAA_Team01_Medusa_Automation#readme",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@types/k6": "^2.4.1",
     "@types/node": "^26.6.11"
   }
 }
