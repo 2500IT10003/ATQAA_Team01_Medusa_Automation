@@ -23,7 +23,8 @@ const csvData = new SharedArray('customers_1k', function () {
 });
 
 // Define the base URL for the Medusa.js Staging Storefront API
-const BASE_URL = `${__ENV.MEDUSA_BACKEND_URL}/store` || 'https://atqaa-medusa-store.onrender.com/store';
+// CHANGED: template literal is always truthy, so the fallback never ran
+const BASE_URL = `${__ENV.MEDUSA_BACKEND_URL || 'https://atqaa-medusa-store.onrender.com'}/store`;
 const PUBLISHABLE_KEY = __ENV.MEDUSA_PUBLISHABLE_KEY || '';
 
 if (!PUBLISHABLE_KEY) {
@@ -105,11 +106,11 @@ export function userFlow() {
     check(resItem, {
       'POST /line-items status is 200/201': (r) => r.status === 200 || r.status === 201,
     });
+    // CHANGED: moved inside the block - resItem is block-scoped (const)
+    if (resItem.status >= 400) {
+      console.log(`Error POST /cart item - Status: ${resItem.status} - Body: ${resItem.body}`);
+    }
   }
-
-  if (resItem.status >= 400) {
-    console.log(`Error POST /cart item - Status: ${resItem.status} - Body: ${resItem.body}`);
-  } 
 
   // Simulate user think time (pause 1 second before starting the next loop)
   sleep(1);

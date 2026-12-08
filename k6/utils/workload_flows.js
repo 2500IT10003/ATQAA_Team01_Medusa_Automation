@@ -17,7 +17,8 @@ const csvData = new SharedArray('customers_1k', function () {
 // ============================================================================
 // 3. ENVIRONMENT VARIABLES & SAFE HEADERS (CI/CD SECURITY COMPLIANT)
 // ============================================================================
-const BASE_URL = `${__ENV.MEDUSA_BACKEND_URL}/store` || 'https://atqaa-medusa-store.onrender.com/store';
+// CHANGED: template literal is always truthy, so the fallback never ran
+const BASE_URL = `${__ENV.MEDUSA_BACKEND_URL || 'https://atqaa-medusa-store.onrender.com'}/store`;
 
 const PUBLISHABLE_KEY = __ENV.MEDUSA_PUBLISHABLE_KEY || '';
 

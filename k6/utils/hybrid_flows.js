@@ -20,7 +20,8 @@ const csvData = new SharedArray('customers_1k', function () {
 // 3. ENVIRONMENT VARIABLES & COMMON HEADERS
 // ============================================================================
 // Define the base URL for the Medusa.js Staging Storefront API
-const API_BASE_URL = `${__ENV.MEDUSA_BACKEND_URL}/store` || 'https://atqaa-medusa-store.onrender.com/store';
+// CHANGED: template literal is always truthy, so the fallback never ran
+const API_BASE_URL = `${__ENV.MEDUSA_BACKEND_URL || 'https://atqaa-medusa-store.onrender.com'}/store`;
 const FRONTEND_URL = __ENV.MEDUSA_STOREFRONT_URL || 'https://atqaa-medusa-storefront.vercel.app';
 const PUBLISHABLE_KEY = __ENV.MEDUSA_PUBLISHABLE_KEY || '';
 
