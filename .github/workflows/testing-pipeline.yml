@@ -1,1 +1,85 @@
+name: ATQAA Continuous Testing CI/CD Pipeline
 
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  newman-api-tests:
+    name: 1. API Automation & DDT (Newman)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js v20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Newman CLI & HTMLExtra Reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Warm-up Render Staging Server (Mitigate Cold-Start)
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: |
+          ROOT="${BASE_URL%/store}"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -sf -m 30 -o /dev/null "$ROOT/health"; then echo "Backend awake"; break; fi
+            echo "Waiting for backend ($i/10)..."; sleep 10
+          done
+
+      - name: Execute Data-Driven Postman Collection
+        run: |
+          mkdir -p reports
+          newman run postman/collections/Team01_Lab02_Postman_Collection.json \
+            -e postman/environments/Team01_Lab02_Postman_Environment.json \
+            -d postman/data/test_data_checkout.csv \
+            --env-var "sla_ms=10000" \
+            --env-var "pinned_variant_id=variant_01M4CX92CSVTSXJXMN86H91HGZ" \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export reports/newman-report.html
+
+      - name: Upload Newman HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-api-report
+          path: reports/newman-report.html
+          retention-days: 14
+
+  playwright-ui-tests:
+    name: 2. Web UI POM E2E (Playwright)
+    runs-on: ubuntu-latest
+    needs: newman-api-tests
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js v20 with npm Cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies & Chromium Binaries
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run Storefront E2E Checkout & Admin Order Reconciliation
+        run: npx playwright test --project=chromium --workers=1
+
+      - name: Upload Playwright Report & Diagnostic Traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-artifacts
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
