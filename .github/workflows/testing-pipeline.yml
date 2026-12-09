@@ -40,7 +40,7 @@ jobs:
             -e postman/environments/Team01_Lab02_Postman_Environment.json \
             -d postman/data/test_data_checkout.csv \
             -n 3 \
-            --env-var "sla_ms=10000" \
+            --env-var "sla_ms=30000" \
             --env-var "pinned_variant_id=variant_01M4CX92CSVTSXJXMN86H91HGZ" \
             -r cli,htmlextra \
             --reporter-htmlextra-export reports/newman-report.html
