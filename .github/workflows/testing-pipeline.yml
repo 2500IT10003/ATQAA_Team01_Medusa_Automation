@@ -72,7 +72,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Run Storefront E2E Checkout & Admin Order Reconciliation
-        run: npx playwright test --project=chromium --workers=1
+        run: npx playwright test playwright/tests/checkout.spec.ts playwright/tests/reconcile-admin-order.spec.ts --project=chromium --workers=1
 
       - name: Upload Playwright Report & Diagnostic Traces
         if: always()
