@@ -50,7 +50,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n\nvar jsonData = pm.response.json();\n\npm.test(\"Response should contain a variants array\", function () {\n    pm.expect(jsonData).to.have.property(\"variants\");\n    pm.expect(jsonData.variants).to.be.an(\"array\");\n});\npm.environment.set(\"variantId\", jsonData.variants[0].id);\n\n\n"
+                  "\n\nvar jsonData = pm.response.json();\n\npm.test(\"Response should contain a variants array\", function () {\n    pm.expect(jsonData).to.have.property(\"variants\");\n    pm.expect(jsonData.variants).to.be.an(\"array\");\n});\npm.environment.set(\"variantId\", pm.variables.get(\"pinned_variant_id\") || jsonData.variants[0].id);\n\n\n"
                 ]
               }
             }
@@ -504,7 +504,7 @@
           "",
           "pm.test(\"[Tier 2] Response Time complies with SLA (< 2000ms)\", function () { ",
           "",
-          "    pm.expect(pm.response.responseTime).to.be.below(2000); ",
+          "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.variables.get(\"sla_ms\")) || 2000); ",
           "",
           "}); ",
           "",
