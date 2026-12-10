@@ -65,8 +65,19 @@ export function userFlow() {
   let variantId = null;
   if (resProducts.status === 200) {
     const products = resProducts.json().products;
-    if (products && products.length > 0 && products[0].variants?.length > 0) {
-      variantId = products[0].variants[0].id;
+    if (products && products.length > 0) {
+      for (const product of products) {
+        const available = product.variants?.find(
+          (v) => v.manage_inventory === false || (typeof v.inventory_quantity === "number" && v.inventory_quantity > 0)
+        );
+        if (available) {
+          variantId = available.id;
+          break;
+        }
+      }
+      if (!variantId && products[0].variants?.length > 0) {
+        variantId = products[0].variants[0].id;
+      }
     }
   }
 
